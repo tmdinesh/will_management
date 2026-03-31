@@ -1,0 +1,26 @@
+{
+  "port": 5002,
+  "chain": [
+    {
+      "index": 0,
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "timestamp": 0.0,
+      "transactions": [
+        {
+          "transaction_type": "SYSTEM_INIT",
+          "testator_id": "SYSTEM",
+          "executor_id": "SYSTEM",
+          "beneficiary_id": "SYSTEM",
+          "asset_type": "N/A",
+          "asset_id": "GENESIS",
+          "asset_value": "0",
+          "conditions": "GENESIS_BLOCK",
+          "timestamp": 0.0,
+          "digital_signature": "GENESIS_SIGNATURE_SHA256_WILL_MGMT_2024"
+        }
+      ],
+      "nonce": 49540,
+      "hash": "00004a48b8e65b6fe7327c6cc6b885b91f74df89a486e4290ba2468330f1a382"
+    }
+  ]
+}

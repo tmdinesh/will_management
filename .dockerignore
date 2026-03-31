@@ -1,0 +1,44 @@
+# WillChain — .dockerignore
+# Excludes everything that should not be copied into the Docker build context
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Blockchain data files (generated at runtime)
+blockchain_*.json
+
+# Frontend (served separately, not needed in the container)
+frontend/
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Dev / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Docs
+README.md
+*.md
+
+# OS
+.DS_Store
+Thumbs.db

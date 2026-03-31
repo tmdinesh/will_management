@@ -1,0 +1,158 @@
+{
+  "port": 5001,
+  "chain": [
+    {
+      "index": 0,
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "timestamp": 0.0,
+      "transactions": [
+        {
+          "asset_id": "GENESIS",
+          "asset_type": "N/A",
+          "asset_value": "0",
+          "beneficiary_id": "SYSTEM",
+          "conditions": "GENESIS_BLOCK",
+          "digital_signature": "GENESIS_SIGNATURE_SHA256_WILL_MGMT_2024",
+          "executor_id": "SYSTEM",
+          "testator_id": "SYSTEM",
+          "timestamp": 0.0,
+          "transaction_type": "SYSTEM_INIT"
+        }
+      ],
+      "nonce": 49540,
+      "hash": "00004a48b8e65b6fe7327c6cc6b885b91f74df89a486e4290ba2468330f1a382"
+    },
+    {
+      "index": 1,
+      "previous_hash": "00004a48b8e65b6fe7327c6cc6b885b91f74df89a486e4290ba2468330f1a382",
+      "timestamp": 1771772809.5137029,
+      "transactions": [
+        {
+          "asset_id": "MINING_REWARD",
+          "asset_type": "N/A",
+          "asset_value": "",
+          "beneficiary_id": "",
+          "conditions": "",
+          "digital_signature": "MINER_LAWYER_NODE",
+          "executor_id": "LAWYER_NODE",
+          "testator_id": "SYSTEM",
+          "timestamp": 1771772809.5126836,
+          "transaction_type": "EXECUTOR_APPROVAL"
+        },
+        {
+          "asset_id": "SBI_7034",
+          "asset_type": "bank_account",
+          "asset_value": "50000",
+          "beneficiary_id": "ARJUN",
+          "conditions": "marriage=True",
+          "digital_signature": "SIGN_DINESH_TM",
+          "executor_id": "VIGNESH",
+          "testator_id": "DINESH T M",
+          "timestamp": 1771772742.2036235,
+          "transaction_type": "WILL_CREATION"
+        }
+      ],
+      "nonce": 52813,
+      "hash": "0000a871a5d306793262963fff87c2afb7c24137c2eb9b79932699faa66c6f1a"
+    },
+    {
+      "index": 2,
+      "previous_hash": "0000a871a5d306793262963fff87c2afb7c24137c2eb9b79932699faa66c6f1a",
+      "timestamp": 1774955302.9495366,
+      "transactions": [
+        {
+          "asset_id": "MINING_REWARD",
+          "asset_type": "N/A",
+          "asset_value": "",
+          "beneficiary_id": "",
+          "conditions": "",
+          "digital_signature": "MINER_LAWYER_NODE",
+          "executor_id": "LAWYER_NODE",
+          "testator_id": "SYSTEM",
+          "timestamp": 1774955302.945157,
+          "transaction_type": "EXECUTOR_APPROVAL"
+        },
+        {
+          "asset_id": "PROP_DELHI_001",
+          "asset_type": "real_estate",
+          "asset_value": "5000000",
+          "beneficiary_id": "ALICE_DOE",
+          "conditions": "age>=21",
+          "digital_signature": "SIG_ADV_SHARMA_001",
+          "executor_id": "ADV_SHARMA",
+          "testator_id": "JOHN_DOE_2024",
+          "timestamp": 1774955279.7700884,
+          "transaction_type": "WILL_CREATION"
+        }
+      ],
+      "nonce": 7733,
+      "hash": "0000ec3bf53dc13d249e1f6a1b07a499a6d8a4651fdec5e2a030164acc7e30fb"
+    },
+    {
+      "index": 3,
+      "previous_hash": "0000ec3bf53dc13d249e1f6a1b07a499a6d8a4651fdec5e2a030164acc7e30fb",
+      "timestamp": 1774955917.162111,
+      "transactions": [
+        {
+          "transaction_type": "EXECUTOR_APPROVAL",
+          "testator_id": "SYSTEM",
+          "executor_id": "LAWYER_NODE",
+          "beneficiary_id": "",
+          "asset_type": "N/A",
+          "asset_id": "MINING_REWARD",
+          "asset_value": "",
+          "conditions": "",
+          "timestamp": 1774955917.1582034,
+          "digital_signature": "MINER_LAWYER_NODE"
+        },
+        {
+          "transaction_type": "WILL_CREATION",
+          "testator_id": "JOHN_DOE_2024",
+          "executor_id": "ADV_SHARMA",
+          "beneficiary_id": "ALICE_DOE",
+          "asset_type": "real_estate",
+          "asset_id": "PROP_DELHI_001",
+          "asset_value": "5000000",
+          "conditions": "age>=21",
+          "timestamp": 1774955897.0681944,
+          "digital_signature": "SIG_ADV_SHARMA_001"
+        }
+      ],
+      "nonce": 50879,
+      "hash": "00002e92d85b74b4047ccf55b7746bb342cde164aaf62f246fc1c39c848dc680"
+    },
+    {
+      "index": 4,
+      "previous_hash": "00002e92d85b74b4047ccf55b7746bb342cde164aaf62f246fc1c39c848dc680",
+      "timestamp": 1774956043.6283698,
+      "transactions": [
+        {
+          "transaction_type": "EXECUTOR_APPROVAL",
+          "testator_id": "SYSTEM",
+          "executor_id": "BANK_NODE",
+          "beneficiary_id": "",
+          "asset_type": "N/A",
+          "asset_id": "MINING_REWARD",
+          "asset_value": "",
+          "conditions": "",
+          "timestamp": 1774956043.6258383,
+          "digital_signature": "MINER_BANK_NODE"
+        },
+        {
+          "transaction_type": "ASSET_TRANSFER",
+          "testator_id": "JOHN_DOE_2024",
+          "executor_id": "ADV_SHARMA",
+          "beneficiary_id": "ALICE_DOE",
+          "asset_type": "bank_account",
+          "asset_id": "SBI_ACC_9876",
+          "asset_value": "1200000",
+          "conditions": "",
+          "timestamp": 1774956020.64447,
+          "digital_signature": "SIG_BANK_NODE_001"
+        }
+      ],
+      "nonce": 133173,
+      "hash": "0000d3a6fbe8fd67eeff0f4463d01a5537f4efa904fea95a02da47fde84cb2b0"
+    }
+  ]
+}

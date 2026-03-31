@@ -1,0 +1,100 @@
+# ============================================================
+# WillChain — docker-compose.yml
+# ============================================================
+# Spins up three blockchain nodes in isolated containers that
+# auto-register each other as peers on startup.
+#
+# Usage:
+#   docker compose up --build           # build + start all
+#   docker compose up --build -d        # detached
+#   docker compose logs -f              # follow all logs
+#   docker compose down -v              # stop + delete volumes
+# ============================================================
+
+version: "3.9"
+
+# ------ shared build ----------------------------------------
+x-node-defaults: &node-defaults
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  networks:
+    - willchain
+
+services:
+
+  # ── Node A · Lawyer ────────────────────────────────────────
+  lawyer:
+    <<: *node-defaults
+    container_name: willchain-lawyer
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      NODE_ID: "LAWYER_NODE"
+      # Tell this node about its two siblings (resolved by Docker DNS)
+      PEERS: "http://bank:5001 http://court:5002"
+    volumes:
+      - lawyer-data:/app/data
+    healthcheck:
+      test: [ "CMD", "curl", "-fs", "http://localhost:5000/health" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ── Node B · Bank ──────────────────────────────────────────
+  bank:
+    <<: *node-defaults
+    container_name: willchain-bank
+    ports:
+      - "5001:5001"
+    environment:
+      PORT: "5001"
+      NODE_ID: "BANK_NODE"
+      PEERS: "http://lawyer:5000 http://court:5002"
+    volumes:
+      - bank-data:/app/data
+    depends_on:
+      lawyer:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-fs", "http://localhost:5001/health" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ── Node C · Court ─────────────────────────────────────────
+  court:
+    <<: *node-defaults
+    container_name: willchain-court
+    ports:
+      - "5002:5002"
+    environment:
+      PORT: "5002"
+      NODE_ID: "COURT_NODE"
+      PEERS: "http://lawyer:5000 http://bank:5001"
+    volumes:
+      - court-data:/app/data
+    depends_on:
+      bank:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-fs", "http://localhost:5002/health" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+# ------ named volumes (persistent chain JSON files) ---------
+volumes:
+  lawyer-data:
+  bank-data:
+  court-data:
+
+    # ------ internal bridge network ----------------------------
+networks:
+  willchain:
+    driver: bridge
